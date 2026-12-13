@@ -1,13 +1,11 @@
-import HomePage from './HomePage'
+import { sortPosts, allCoreContent } from 'pliny/utils/contentlayer'
 import { allBlogs } from 'contentlayer/generated'
+import Main from './Main'
 import siteMetadata from '@/data/siteMetadata'
-import { getLatestPost } from '@/lib/latestPost'
-import type { LatestPostInput } from '@/lib/latestPost'
-import homeQuotes from '@/data/homeQuotes'
 
 const title = '$ ~/_adflz'
 const description =
-  'Personal website of Adão Feliz. CTO at Powerdot. Building EV infrastructure, AI systems, and engineering teams across Europe.'
+  'Writing about distributed systems, AI, infrastructure, and the craft of building.'
 const url = siteMetadata.siteUrl
 const image = `${siteMetadata.siteUrl}/static/images/logo.png`
 
@@ -18,6 +16,9 @@ export const metadata = {
   description,
   alternates: {
     canonical: url,
+    types: {
+      'application/rss+xml': `${siteMetadata.siteUrl}/feed.xml`,
+    },
   },
   openGraph: {
     title,
@@ -36,16 +37,8 @@ export const metadata = {
   },
 }
 
-export default function Page() {
-  const posts: readonly LatestPostInput[] = allBlogs.map((post) => ({
-    title: post.title,
-    slug: post.slug,
-    date: post.date,
-    listed: post.listed,
-    draft: post.draft,
-  }))
-
-  const latestPosts = getLatestPost(posts, 3)
-
-  return <HomePage latestPost={latestPosts} quotes={homeQuotes} />
+export default async function Page() {
+  const sortedPosts = sortPosts(allBlogs)
+  const posts = allCoreContent(sortedPosts)
+  return <Main posts={posts} basePath="/" />
 }
