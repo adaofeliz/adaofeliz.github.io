@@ -30,13 +30,7 @@ export default function NotFound() {
 
       <p className="font-mono text-base">
         <Link href="/" className={navLinkClass}>
-          home
-        </Link>{' '}
-        <Link href="/blog/" className={navLinkClass}>
           blog/
-        </Link>{' '}
-        <Link href="/stream/" className={navLinkClass}>
-          stream/
         </Link>{' '}
         <Link href="/about/" className={navLinkClass}>
           about/

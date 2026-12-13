@@ -1,7 +1,3 @@
-const headerNavLinks = [
-  { href: '/blog', title: 'Blog' },
-  { href: '/stream', title: 'Stream' },
-  { href: '/about', title: 'About' },
-]
+const headerNavLinks = [{ href: '/about', title: 'About' }]
 
 export default headerNavLinks
